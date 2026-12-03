@@ -2,7 +2,6 @@ enum ProjectStatus {
   planning,
   active,
   completed,
-  onHold,
 }
 
 class Project {

@@ -4,11 +4,6 @@ enum TaskStatus {
   completed,
 }
 
-enum TaskPriority {
-  low,
-  medium,
-  high,
-}
 
 class Task {
   final String id;
@@ -16,7 +11,7 @@ class Task {
   final String title;
   final String description;
   final TaskStatus status;
-  final TaskPriority priority;
+ 
   final DateTime createdAt;
   final DateTime? deadline;
 
@@ -27,7 +22,7 @@ class Task {
     required this.description,
     required this.createdAt,
     this.status = TaskStatus.todo,
-    this.priority = TaskPriority.medium,
+    
     this.deadline,
   });
 
@@ -42,7 +37,6 @@ class Task {
     String? title,
     String? description,
     TaskStatus? status,
-    TaskPriority? priority,
     DateTime? deadline,
   }) {
     return Task(
@@ -52,7 +46,7 @@ class Task {
       description: description ?? this.description,
       createdAt: createdAt,
       status: status ?? this.status,
-      priority: priority ?? this.priority,
+      
       deadline: deadline ?? this.deadline,
     );
   }
