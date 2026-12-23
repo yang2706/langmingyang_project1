@@ -1,69 +1,72 @@
-import '../models/task.dart';
-import 'project_service.dart';
+import 'package:task_management/models/task.dart';
+import 'package:task_management/services/project_service.dart';
 
 class TaskService {
-  final List<Task> _tasks = [];
   final ProjectService projectService;
+  final List<Task> _tasks;
 
-  TaskService({required this.projectService});
+  TaskService({required this.projectService})
+      : _tasks = projectService.projects.isEmpty
+            ? []
+            : [
+                Task(
+                  projectID: projectService.projects.first.projectID,
+                  taskName: 'Design UI',
+                  taskStatus: TaskStatus.todo,
+                  taskDateline: DateTime.now(),
+                ),
+              ];
 
   List<Task> get tasks => List.unmodifiable(_tasks);
 
-  Task createTask(Task task) {
-    if (task.title.trim().isEmpty) {
-      throw ArgumentError('Task title cannot be empty');
-    }
-
-    if (projectService.getProjectById(task.projectId) == null) {
-      throw Exception('Project does not exist');
-    }
-
-    if (_tasks.any((t) => t.id == task.id)) {
-      throw ArgumentError('Task already exists');
-    }
-
+  // Add task
+  void addTask (Task task){
     _tasks.add(task);
-    return task;
   }
 
-  List<Task> getTasksByProject(String projectId) {
-    return _tasks
-        .where((task) => task.projectId == projectId)
-        .toList();
+  // Get tasks belonging to a specific project
+  List<Task> getTaskByProjectId(String projectID) {
+    return List.unmodifiable(
+      _tasks.where(
+        (task) => task.projectID == projectID,
+      ),
+    );
   }
 
-  List<Task> getCompletedTasks() {
-    return _tasks.where((task) => task.isCompleted).toList();
+  // Get task by ID
+  Task? getTaskById(String taskID) {
+    for (final task in _tasks) {
+      if (task.taskID == taskID) {
+        return task;
+      }
+    }
+    return null;
   }
 
-  Task updateTask(Task updatedTask) {
+   // Update task
+   void updateTask(Task updatedTask) {
     final index = _tasks.indexWhere(
-      (task) => task.id == updatedTask.id,
+      (task) => task.taskID == updatedTask.taskID,
     );
 
-    if (index == -1) {
-      throw Exception('Task not found');
+    if (index != -1) {
+      _tasks[index] = updatedTask;
     }
-
-    if (updatedTask.title.trim().isEmpty) {
-      throw ArgumentError('Task title cannot be empty');
-    }
-
-    if (projectService.getProjectById(updatedTask.projectId) == null) {
-      throw Exception('Project does not exist');
-    }
-
-    _tasks[index] = updatedTask;
-    return updatedTask;
   }
 
-  void deleteTask(String id) {
-    final index = _tasks.indexWhere((task) => task.id == id);
-
-    if (index == -1) {
-      throw Exception('Task not found');
-    }
-
-    _tasks.removeAt(index);
+   // Delete task
+  void deleteTask(String taskID) {
+    _tasks.removeWhere(
+      (task) => task.taskID == taskID,
+    );
   }
-}
+
+   // Delete all tasks belonging to a project
+  void deleteTasksByProject(String projectId) {
+    _tasks.removeWhere(
+      (task) => task.projectID == projectId,
+    );
+  }
+
+} //class
+

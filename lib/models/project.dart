@@ -1,3 +1,7 @@
+import 'package:uuid/uuid.dart';
+
+const uuid = Uuid();
+
 enum ProjectStatus {
   planning,
   active,
@@ -5,39 +9,15 @@ enum ProjectStatus {
 }
 
 class Project {
-  final String id;
-  final String title;
-  final String description;
-  final String categoryId;
-  final DateTime createdAt;
-  final DateTime? deadline;
-  final ProjectStatus status;
+  final String projectID;
+  final String projectName;
+  final String projectDescription;
+  final ProjectStatus projectStatus;
+  final DateTime projectDateline;
 
-  const Project({
-    required this.id,
-    required this.title,
-    required this.description,
-    required this.categoryId,
-    required this.createdAt,
-    this.deadline,
-    this.status = ProjectStatus.planning,
-  });
-
-  Project copyWith({
-    String? title,
-    String? description,
-    String? categoryId,
-    DateTime? deadline,
-    ProjectStatus? status,
-  }) {
-    return Project(
-      id: id,
-      title: title ?? this.title,
-      description: description ?? this.description,
-      categoryId: categoryId ?? this.categoryId,
-      createdAt: createdAt,
-      deadline: deadline ?? this.deadline,
-      status: status ?? this.status,
-    );
-  }
+  Project({
+    required this.projectName,
+    required this.projectDescription,
+    required this.projectStatus,
+    required this.projectDateline}) : projectID = uuid.v4();
 }
