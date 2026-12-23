@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:task_management/models/project.dart';
 import 'package:task_management/models/task.dart';
@@ -21,10 +20,8 @@ class TaskScreen extends StatefulWidget {
 }
 
 class _TaskScreenState extends State<TaskScreen> {
-
   List<Task> get projectTasks {
-    return widget.taskService
-        .getTaskByProjectId(widget.project.projectID);
+    return widget.taskService.getTaskByProjectId(widget.project.projectID);
   }
 
   double get progress {
@@ -48,8 +45,6 @@ class _TaskScreenState extends State<TaskScreen> {
       ),
     );
 
-    
-
     if (result == true) {
       setState(() {});
     }
@@ -60,7 +55,24 @@ class _TaskScreenState extends State<TaskScreen> {
     setState(() {});
   }
 
-  void onBack () {
+  void updateTask(Task task) async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => TaskForm(
+          projectID: widget.project.projectID,
+          taskService: widget.taskService,
+          task: task,
+        ),
+      ),
+    );
+
+    if (result == true) {
+      setState(() {});
+    }
+  }
+
+  void onBack() {
     Navigator.pop(context);
   }
 
@@ -99,8 +111,7 @@ class _TaskScreenState extends State<TaskScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      mainAxisAlignment:
-                          MainAxisAlignment.spaceBetween,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
                           child: Text(
@@ -125,38 +136,31 @@ class _TaskScreenState extends State<TaskScreen> {
 
                     const Text(
                       'Description:',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 13,
-                      ),
+                      style: TextStyle(color: Colors.white, fontSize: 13),
                     ),
 
                     Text(
                       widget.project.projectDescription,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
+                      style: const TextStyle(color: Colors.white, fontSize: 12),
                     ),
 
                     const SizedBox(height: 45),
+                    Text(
+                      'Status: ${widget.project.projectStatus.name}',
+                      style: TextStyle(fontSize: 13, color: Colors.white),
+                    ),
 
+                    const SizedBox(height: 8),
                     Text(
                       'All tasks: ${tasks.length}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 13,
-                      ),
+                      style: const TextStyle(color: Colors.white, fontSize: 13),
                     ),
 
                     const SizedBox(height: 8),
 
                     const Text(
                       'Progress:',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 13,
-                      ),
+                      style: TextStyle(color: Colors.white, fontSize: 13),
                     ),
 
                     const SizedBox(height: 5),
@@ -167,8 +171,7 @@ class _TaskScreenState extends State<TaskScreen> {
                         value: progress,
                         minHeight: 20,
                         backgroundColor: Colors.white,
-                        valueColor:
-                            const AlwaysStoppedAnimation(Colors.green),
+                        valueColor: const AlwaysStoppedAnimation(Colors.green),
                       ),
                     ),
 
@@ -196,13 +199,8 @@ class _TaskScreenState extends State<TaskScreen> {
                       horizontal: 0,
                       vertical: 0,
                     ),
-                    decoration: BoxDecoration(
-                      
-                      
-                    ),
-                    child: Text('My tasks:', style: TextStyle(fontSize: 18),),
-                    
-                    
+                    decoration: BoxDecoration(),
+                    child: Text('My tasks:', style: TextStyle(fontSize: 18)),
                   ),
 
                   ElevatedButton(
@@ -210,9 +208,8 @@ class _TaskScreenState extends State<TaskScreen> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blue.shade800,
                       foregroundColor: Colors.white,
-                      
                     ),
-                    child: const Text('Add task',),
+                    child: const Text('Add task'),
                   ),
                 ],
               ),
@@ -223,10 +220,7 @@ class _TaskScreenState extends State<TaskScreen> {
               Expanded(
                 child: tasks.isEmpty
                     ? const Center(
-                        child: Text(
-                          'Empty',
-                          style: TextStyle(fontSize: 24),
-                        ),
+                        child: Text('Empty', style: TextStyle(fontSize: 24)),
                       )
                     : ListView.builder(
                         itemCount: tasks.length,
@@ -235,9 +229,9 @@ class _TaskScreenState extends State<TaskScreen> {
 
                           return TaskCard(
                             task: task,
-                            onDelete: () {
-                              deleteTask(task.taskID);
-                            },
+                            onDelete: () => deleteTask(task.taskID),
+                            onEdit: () => updateTask(task),
+                            
                           );
                         },
                       ),
@@ -246,8 +240,6 @@ class _TaskScreenState extends State<TaskScreen> {
           ),
         ),
       ),
-
-      
     );
   }
 }

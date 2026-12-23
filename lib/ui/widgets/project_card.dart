@@ -54,6 +54,7 @@ class ProjectCard extends StatelessWidget {
                   'Dateline: ${project.projectDateline.day}/${project.projectDateline.month}/${project.projectDateline.year}',
                   style: const TextStyle(fontSize: 12, color: Colors.white),
                 ),
+                
 
                 PopupMenuButton<String>(
                   tooltip: 'Project actions',
@@ -72,7 +73,7 @@ class ProjectCard extends StatelessWidget {
                         children: [
                           Icon(Icons.edit, size: 20),
                           SizedBox(width: 8),
-                          Text('Edit'),
+                          Text('Edit'), 
                         ],
                       ),
                     ),
@@ -92,7 +93,9 @@ class ProjectCard extends StatelessWidget {
             ),
 
             const SizedBox(height: 10),
-
+            Text('Status: ${project.projectStatus.name}',
+            style: TextStyle(fontSize: 12, color: Colors.white),),
+            const SizedBox(height: 10),
             Text(
               'All tasks: ${tasks.length}',
               style: const TextStyle(fontSize: 12, color: Colors.white),

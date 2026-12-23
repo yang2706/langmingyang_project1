@@ -16,8 +16,9 @@ class Project {
   final DateTime projectDateline;
 
   Project({
+    String ? projectID,
     required this.projectName,
     required this.projectDescription,
     required this.projectStatus,
-    required this.projectDateline}) : projectID = uuid.v4();
+    required this.projectDateline}) : projectID = projectID ?? uuid.v4();
 }

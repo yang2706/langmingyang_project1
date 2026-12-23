@@ -16,9 +16,10 @@ class Task {
   final DateTime taskDateline;
 
   Task({
+    String? taskID,
   required this.projectID,
   required this.taskName,
   required this.taskStatus,
   required this.taskDateline,
-  }) : taskID = uuid.v4();
+  }) : taskID = taskID ?? uuid.v4();
 }

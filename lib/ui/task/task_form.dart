@@ -6,11 +6,13 @@ import 'package:task_management/services/task_service.dart';
 class TaskForm extends StatefulWidget {
   final String projectID;
   final TaskService taskService;
+  final Task? task;
 
   const TaskForm({
     super.key,
     required this.projectID,
     required this.taskService,
+    this.task,
   });
 
   @override
@@ -27,8 +29,16 @@ class _TaskFormState extends State<TaskForm> {
   TaskStatus defaultSelectedStatus= TaskStatus.Todo;
   DateTime? selectedDeadline;
 
-  
+  // Edit task
+  void initState() {
+    super.initState();
 
+    if (widget.task != null) {
+      nameController.text = widget.task!.taskName;
+      statusSelected = widget.task!.taskStatus.name;
+      selectedDeadline = widget.task!.taskDateline;
+    }
+  }
   void onDateLineChanged() async {
     final newDateLine = await showDatePicker(
       context: context,
@@ -74,13 +84,19 @@ class _TaskFormState extends State<TaskForm> {
     }
 
     final task = Task(
+      taskID: widget.task?.taskID,
       projectID: widget.projectID,
       taskName: nameController.text.trim(),
       taskStatus: defaultSelectedStatus,
       taskDateline: selectedDeadline!,
     );
 
-    widget.taskService.addTask(task);
+    
+    if(widget.task == null){
+      widget.taskService.addTask(task);
+    } else {
+      widget.taskService.updateTask(task);
+    }
 
     Navigator.pop(context, true);
   }
@@ -97,8 +113,8 @@ class _TaskFormState extends State<TaskForm> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text('Add Task'),
-        backgroundColor: Colors.grey.shade300,
+        title: const Text('Add task'),
+        backgroundColor: Colors.white,
         foregroundColor: Colors.black,
       ),
       body: SingleChildScrollView(

@@ -62,6 +62,7 @@ class TaskCard extends StatelessWidget {
                           Icon(Icons.edit, size: 20),
                           SizedBox(width: 8),
                           Text('Edit'),
+                          
                         ],
                       ),
                     ),

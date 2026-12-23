@@ -67,6 +67,22 @@ class _ProjectScreenState extends State<ProjectScreen> {
     setState(() {});
   }
 
+  void updateProject(Project project) async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ProjectForm(
+          projectService: widget.projectService,
+          project: project,
+        ),
+      ),
+    );
+
+    if (result == true) {
+      setState(() {});
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final projects = filteredProjects;
@@ -106,18 +122,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
               const SizedBox(height: 10),
 
               // Welcome banner
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.blue.shade800,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Text(
-                  'DevPlan is a task management app that helps users organize projects, create tasks, set deadlines, track progress, and manage their work efficiently',
-                  style: TextStyle(color: Colors.white, fontSize: 16),
-                ),
-              ),
+              
 
               const SizedBox(height: 15),
 
@@ -153,6 +158,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
                             tasks: tasks,
                             onTap: () => openProject(project),
                             onDelete: () => deleteProject(project.projectID),
+                            onEdit: () => updateProject(project),
                           );
                         },
                       ),

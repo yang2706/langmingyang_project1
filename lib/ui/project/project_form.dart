@@ -4,8 +4,12 @@ import 'package:task_management/services/project_service.dart';
 
 class ProjectForm extends StatefulWidget {
   final ProjectService projectService;
+  final Project? project;
 
-  const ProjectForm({super.key, required this.projectService});
+  const ProjectForm({
+    super.key, 
+    required this.projectService,
+    this.project});
 
   @override
   State<ProjectForm> createState() => _ProjectFormState();
@@ -23,6 +27,19 @@ class _ProjectFormState extends State<ProjectForm> {
 
   ProjectStatus defaultSelectedStatus = ProjectStatus.Planning;
   DateTime? selectedDeadline;
+
+  // Update project
+  void initState() {
+    super.initState();
+
+    if (widget.project != null) {
+      nameController.text = widget.project!.projectName;
+      descriptionController.text = widget.project!.projectDescription;
+
+      statusSelected = widget.project!.projectStatus.name;
+      selectedDeadline = widget.project!.projectDateline;
+    }
+  }
 
   void onDateLineChanged() async {
     final newDateLine = await showDatePicker(
@@ -50,13 +67,18 @@ class _ProjectFormState extends State<ProjectForm> {
     if (!_formKey.currentState!.validate()) return;
 
     final project = Project(
+      projectID: widget.project?.projectID,
       projectName: nameController.text.trim(),
       projectDescription: descriptionController.text.trim(),
       projectStatus: defaultSelectedStatus,
       projectDateline: selectedDeadline!,
     );
 
-    widget.projectService.createProject(project);
+    if (widget.project == null) {
+      widget.projectService.createProject(project);
+    } else {
+      widget.projectService.updateProject(project);
+    }
 
     Navigator.pop(context, true);
   }
@@ -96,7 +118,7 @@ class _ProjectFormState extends State<ProjectForm> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         title: const Text('Create Project'),
-        backgroundColor: Colors.grey.shade300,
+        backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
