@@ -3,9 +3,9 @@ import 'package:uuid/uuid.dart';
 const uuid = Uuid();
 
 enum TaskStatus {
-  todo,
-  inProgress,
-  completed,
+  Todo,
+  InProgress,
+  Completed,
 }
 
 class Task {

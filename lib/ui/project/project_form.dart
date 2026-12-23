@@ -21,7 +21,7 @@ class _ProjectFormState extends State<ProjectForm> {
   String desInput = '';
   String statusSelected = '';
 
-  ProjectStatus defaultSelectedStatus = ProjectStatus.planning;
+  ProjectStatus defaultSelectedStatus = ProjectStatus.Planning;
   DateTime? selectedDeadline;
 
   void onDateLineChanged() async {

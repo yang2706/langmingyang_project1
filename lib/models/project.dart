@@ -3,9 +3,9 @@ import 'package:uuid/uuid.dart';
 const uuid = Uuid();
 
 enum ProjectStatus {
-  planning,
-  active,
-  completed,
+  Planning,
+  Active,
+  Done,
 }
 
 class Project {

@@ -22,7 +22,7 @@ class ProjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final completedTasks = tasks
-        .where((task) => task.taskStatus == TaskStatus.completed)
+        .where((task) => task.taskStatus == TaskStatus.Completed)
         .length;
 
     final progress = tasks.isEmpty

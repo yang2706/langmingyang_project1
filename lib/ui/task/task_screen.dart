@@ -31,7 +31,7 @@ class _TaskScreenState extends State<TaskScreen> {
     if (projectTasks.isEmpty) return 0;
 
     final completed = projectTasks
-        .where((task) => task.taskStatus == TaskStatus.completed)
+        .where((task) => task.taskStatus == TaskStatus.Completed)
         .length;
 
     return completed / projectTasks.length;
@@ -48,7 +48,7 @@ class _TaskScreenState extends State<TaskScreen> {
       ),
     );
 
-    if (!mounted) return;
+    
 
     if (result == true) {
       setState(() {});

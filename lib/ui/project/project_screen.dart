@@ -31,7 +31,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
     }).toList();
   }
 
-  Future<void> openProjectForm() async {
+  void openProjectForm() async {
     final result = await Navigator.push(
       context,
 
@@ -40,8 +40,6 @@ class _ProjectScreenState extends State<ProjectScreen> {
             ProjectForm(projectService: widget.projectService),
       ),
     );
-
-    if (!mounted) return;
 
     if (result == true) {
       setState(() {});
@@ -57,7 +55,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
       ),
     );
 
-    if (!mounted) return;
+    
 
     setState(() {});
   }
@@ -140,7 +138,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
               // Project list
               Expanded(
                 child: projects.isEmpty
-                    ? const Center(child: Text('No projects found'))
+                    ? const Center(child: Text('Empty', style: TextStyle(fontSize: 25),))
                     : ListView.builder(
                         itemCount: projects.length,
                         itemBuilder: (context, index) {

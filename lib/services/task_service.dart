@@ -12,7 +12,7 @@ class TaskService {
                 Task(
                   projectID: projectService.projects.first.projectID,
                   taskName: 'Design UI',
-                  taskStatus: TaskStatus.todo,
+                  taskStatus: TaskStatus.Todo,
                   taskDateline: DateTime.now(),
                 ),
               ];

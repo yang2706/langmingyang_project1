@@ -21,26 +21,47 @@ class _TaskFormState extends State<TaskForm> {
   final _formKey = GlobalKey<FormState>();
 
   final nameController = TextEditingController();
-
-  TaskStatus selectedStatus = TaskStatus.todo;
+  final deadLineController = TextEditingController();
+  String nameInput = '';
+  String statusSelected = '';
+  TaskStatus defaultSelectedStatus= TaskStatus.Todo;
   DateTime? selectedDeadline;
 
-  Future<void> pickDeadline() async {
-    final picked = await showDatePicker(
+  
+
+  void onDateLineChanged() async {
+    final newDateLine = await showDatePicker(
       context: context,
       initialDate: DateTime.now(),
       firstDate: DateTime.now(),
       lastDate: DateTime(2100),
     );
 
-    if (picked != null) {
+    if (newDateLine != null) {
       setState(() {
-        selectedDeadline = picked;
+        selectedDeadline = newDateLine;
+        deadLineController.text =
+            '${newDateLine.day}/${newDateLine.month}/${newDateLine.year}';
       });
     }
   }
 
-  void saveTask() {
+  void onNameChanged(String newName){
+    setState(() {
+      nameInput = newName;
+    });
+  }
+
+  void onStatusChanged(TaskStatus? newStatus){
+    if (newStatus == null) return;
+    setState(() {
+      defaultSelectedStatus = newStatus;
+      statusSelected = newStatus.name;
+      
+    });
+  }
+
+  void onAddTask() {
     if (!_formKey.currentState!.validate()) return;
 
     if (selectedDeadline == null) {
@@ -48,14 +69,14 @@ class _TaskFormState extends State<TaskForm> {
         const SnackBar(
           content: Text('Please select task deadline'),
         ),
-      );
+      );   
       return;
     }
 
     final task = Task(
       projectID: widget.projectID,
       taskName: nameController.text.trim(),
-      taskStatus: selectedStatus,
+      taskStatus: defaultSelectedStatus,
       taskDateline: selectedDeadline!,
     );
 
@@ -67,6 +88,7 @@ class _TaskFormState extends State<TaskForm> {
   @override
   void dispose() {
     nameController.dispose();
+    deadLineController.dispose();
     super.dispose();
   }
 
@@ -99,6 +121,7 @@ class _TaskFormState extends State<TaskForm> {
                   hintText: 'Enter task name',
                   border: OutlineInputBorder(),
                 ),
+                onChanged: onNameChanged,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Please enter task name';
@@ -117,7 +140,7 @@ class _TaskFormState extends State<TaskForm> {
               const SizedBox(height: 8),
 
               DropdownButtonFormField<TaskStatus>(
-                value: selectedStatus,
+                value: defaultSelectedStatus,
                 decoration: const InputDecoration(
                   border: OutlineInputBorder(),
                 ),
@@ -130,7 +153,7 @@ class _TaskFormState extends State<TaskForm> {
                 onChanged: (value) {
                   if (value != null) {
                     setState(() {
-                      selectedStatus = value;
+                      defaultSelectedStatus = value;
                     });
                   }
                 },
@@ -145,14 +168,21 @@ class _TaskFormState extends State<TaskForm> {
 
               const SizedBox(height: 8),
 
-              OutlinedButton.icon(
-                onPressed: pickDeadline,
-                icon: const Icon(Icons.calendar_month),
-                label: Text(
-                  selectedDeadline == null
-                      ? 'Select deadline'
-                      : '${selectedDeadline!.day}/${selectedDeadline!.month}/${selectedDeadline!.year}',
+              TextFormField(
+                controller: deadLineController,
+                readOnly: true,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  suffixIcon: Icon(Icons.calendar_month),
                 ),
+                onTap: onDateLineChanged,
+                validator: (value) {
+                  if (deadLineController.text.trim().isEmpty ||
+                      selectedDeadline == null) {
+                    return 'Please set deadline!';
+                  }
+                  return null;
+                },
               ),
 
               const SizedBox(height: 35),
@@ -161,7 +191,7 @@ class _TaskFormState extends State<TaskForm> {
                 width: double.infinity,
                 height: 45,
                 child: ElevatedButton(
-                  onPressed: saveTask,
+                  onPressed: onAddTask,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue.shade800,
                     foregroundColor: Colors.white,
@@ -179,3 +209,4 @@ class _TaskFormState extends State<TaskForm> {
     );
   }
 }
+
