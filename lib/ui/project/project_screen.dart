@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:task_management/models/project.dart';
 import 'package:task_management/services/project_service.dart';
@@ -26,20 +25,19 @@ class _ProjectScreenState extends State<ProjectScreen> {
 
   List<Project> get filteredProjects {
     return widget.projectService.projects.where((project) {
-      return project.projectName
-          .toLowerCase()
-          .contains(searchQuery.toLowerCase());
+      return project.projectName.toLowerCase().contains(
+        searchQuery.toLowerCase(),
+      );
     }).toList();
   }
 
   Future<void> openProjectForm() async {
     final result = await Navigator.push(
       context,
-      
+
       MaterialPageRoute(
-        builder: (context) => ProjectForm(
-          projectService: widget.projectService,
-        ),
+        builder: (context) =>
+            ProjectForm(projectService: widget.projectService),
       ),
     );
 
@@ -54,10 +52,8 @@ class _ProjectScreenState extends State<ProjectScreen> {
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => TaskScreen(
-          project: project,
-          taskService: widget.taskService,
-        ),
+        builder: (context) =>
+            TaskScreen(project: project, taskService: widget.taskService),
       ),
     );
 
@@ -66,11 +62,10 @@ class _ProjectScreenState extends State<ProjectScreen> {
     setState(() {});
   }
 
-  void deleteProject(Project project) { 
-     widget.projectService.deleteProject(project);
-
-    if (!mounted) return;
-
+  void deleteProject(String projectID) {
+    
+    widget.projectService.deleteProject(projectID);
+    widget.taskService.deleteTasksByProject(projectID);
     setState(() {});
   }
 
@@ -82,16 +77,13 @@ class _ProjectScreenState extends State<ProjectScreen> {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20,),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start, 
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 15),
 
-              const Text(
-                'DevPlan',
-                style: TextStyle(fontSize: 27),
-              ),
+              const Text('DevPlan', style: TextStyle(fontSize: 27)),
 
               const SizedBox(height: 10),
 
@@ -105,11 +97,8 @@ class _ProjectScreenState extends State<ProjectScreen> {
                 },
                 decoration: InputDecoration(
                   hintText: 'Search project',
-                  
-                  
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: 3,
-                  ),
+
+                  contentPadding: const EdgeInsets.symmetric(vertical: 3),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -128,10 +117,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
                 ),
                 child: const Text(
                   'DevPlan is a task management app that helps users organize projects, create tasks, set deadlines, track progress, and manage their work efficiently',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(color: Colors.white, fontSize: 16),
                 ),
               ),
 
@@ -139,20 +125,14 @@ class _ProjectScreenState extends State<ProjectScreen> {
 
               // Project count
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 0,
-                  vertical: 0,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
                 decoration: BoxDecoration(
-                  
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
                   'My project: ${widget.projectService.projects.length}',
                   style: TextStyle(fontSize: 18),
-                  
                 ),
-                
               ),
 
               const SizedBox(height: 10),
@@ -160,24 +140,21 @@ class _ProjectScreenState extends State<ProjectScreen> {
               // Project list
               Expanded(
                 child: projects.isEmpty
-                    ? const Center(
-                        child: Text('No projects found'),
-                      )
+                    ? const Center(child: Text('No projects found'))
                     : ListView.builder(
                         itemCount: projects.length,
                         itemBuilder: (context, index) {
                           final project = projects[index];
 
-                          final tasks = widget.taskService
-                              .getTaskByProjectId(project.projectID);
+                          final tasks = widget.taskService.getTaskByProjectId(
+                            project.projectID,
+                          );
 
                           return ProjectCard(
                             project: project,
                             tasks: tasks,
                             onTap: () => openProject(project),
-                            onDelete: () => deleteProject(project),
-                              
-                            
+                            onDelete: () => deleteProject(project.projectID),
                           );
                         },
                       ),
@@ -209,7 +186,6 @@ class _ProjectScreenState extends State<ProjectScreen> {
           ),
         ),
       ),
-      
     );
   }
 }

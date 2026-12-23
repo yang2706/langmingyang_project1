@@ -36,7 +36,7 @@ class ProjectService {
   }
 
   //Delete project
-  void deleteProject(Project projectID){
+  void deleteProject(String projectID){
     _projects.removeWhere(
       (project) => project.projectID == projectID,
     );
