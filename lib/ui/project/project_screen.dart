@@ -66,7 +66,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
   }
 
   void updateProject(Project project) async {
-    final result = await Navigator.push(
+     await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => ProjectForm(
@@ -76,9 +76,9 @@ class _ProjectScreenState extends State<ProjectScreen> {
       ),
     );
 
-    if (result == true) {
+    
       setState(() {});
-    }
+    
   }
 
   @override
