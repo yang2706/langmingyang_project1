@@ -35,7 +35,7 @@ class _TaskScreenState extends State<TaskScreen> {
   }
 
   void openTaskForm() async {
-    final result = await Navigator.push(
+    await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => TaskForm(
@@ -45,9 +45,9 @@ class _TaskScreenState extends State<TaskScreen> {
       ),
     );
 
-    if (result == true) {
+    
       setState(() {});
-    }
+    
   }
 
   void deleteTask(String taskID) {
@@ -56,7 +56,7 @@ class _TaskScreenState extends State<TaskScreen> {
   }
 
   void updateTask(Task task) async {
-    final result = await Navigator.push(
+    await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => TaskForm(
@@ -67,9 +67,9 @@ class _TaskScreenState extends State<TaskScreen> {
       ),
     );
 
-    if (result == true) {
+    
       setState(() {});
-    }
+    
   }
 
   void onBack() {

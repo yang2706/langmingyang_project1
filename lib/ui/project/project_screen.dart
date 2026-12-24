@@ -32,7 +32,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
   }
 
   void openProjectForm() async {
-    final result = await Navigator.push(
+    await Navigator.push(
       context,
 
       MaterialPageRoute(
@@ -41,9 +41,9 @@ class _ProjectScreenState extends State<ProjectScreen> {
       ),
     );
 
-    if (result == true) {
+    
       setState(() {});
-    }
+    
   }
 
   void openProject(Project project) async {
@@ -54,8 +54,6 @@ class _ProjectScreenState extends State<ProjectScreen> {
             TaskScreen(project: project, taskService: widget.taskService),
       ),
     );
-
-    
 
     setState(() {});
   }
@@ -171,9 +169,9 @@ class _ProjectScreenState extends State<ProjectScreen> {
                 child: ElevatedButton(
                   onPressed: openProjectForm,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue.shade800,
+                    backgroundColor: Colors.blue.shade900,
                     foregroundColor: Colors.white,
-                    elevation: 0,
+                    
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
